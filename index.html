@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>README.md</title>
+  <link rel="stylesheet" href="https://stackedit.cn/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="译笺-·-个人语料手记"><span class="prefix"></span><span class="content">译笺 · 个人语料手记</span><span class="suffix"></span></h1>
+<h1 id="inklex-·-the-language-notebook"><span class="prefix"></span><span class="content">Inklex · The Language Notebook</span><span class="suffix"></span></h1>
+<p>把遇见的好表达，写进自己的语言里。<br>
+Turn expressions you discover into language you can use.</p>
+<p><strong>在线访问 / Live site:</strong> <a href="https://mira-xin.github.io/inklex-contest/">https://mira-xin.github.io/inklex-contest/</a></p>
+<p><a href="#%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E">中文说明</a> · <a href="#english">English</a></p>
+<p><strong>2026 AI Vibe Coding 大赛</strong><br>
+主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学部</p>
+<p><strong>2026 AI Vibe Coding Competition</strong><br>
+Presented by the Division of Intercultural Communication<br>
+School of Humanities and Social Science<br>
+The Chinese University of Hong Kong, Shenzhen</p>
+<hr>
+<h2 id="中文说明"><span class="prefix"></span><span class="content">中文说明</span><span class="suffix"></span></h2>
+<h3 id="1.-项目简介与目标用户"><span class="prefix"></span><span class="content">1. 项目简介与目标用户</span><span class="suffix"></span></h3>
+<p>译笺是一个面向英汉双语学习与口笔译训练的个人语料网站，将表达积累、分类检索、回忆复习与口译材料练习放在同一处。用户可以保存单词、词组、句子和汉语表达，并通过账号在不同设备上继续整理和使用自己的语料。</p>
+<p>主要服务于：</p>
+<ul>
+<li><strong>口笔译学习者</strong>：积累多种译法、主题表达和例句，结合原文、参考译文及音频开展练习与复盘。</li>
+<li><strong>有专业英语需求的学生</strong>：按主题整理学习中遇到的词汇与表达。</li>
+<li><strong>持续学习英语的用户</strong>：建立个人表达库，减少资料散落和重复整理的负担。</li>
+</ul>
+<h3 id="2.-解决什么实际问题"><span class="prefix"></span><span class="content">2. 解决什么实际问题</span><span class="suffix"></span></h3>
+
+<table>
+<thead>
+<tr>
+<th>学习中的实际问题</th>
+<th>译笺提供的支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>词汇、译法和例句分散在文档、表格与笔记中，需要时难以找到</td>
+<td>统一保存四类语料，通过搜索和主题、类别、熟悉度筛选查找</td>
+</tr>
+<tr>
+<td>同一个表达有多种译法，单一的中英对应难以保留语境</td>
+<td>记录多个译法、例句与简析，支持从汉语表达积累对应英文说法</td>
+</tr>
+<tr>
+<td>无法随身携带电脑，换设备后不便继续积累</td>
+<td>使用账号登录，通过 Supabase 保存数据，支持跨设备访问</td>
+</tr>
+<tr>
+<td>录入单词时反复查词、复制信息，整理过程繁琐</td>
+<td>接入 ECDICT 开源词典，提供可选择的候选词条及词典信息，辅助录入</td>
+</tr>
+<tr>
+<td>欧路词典中已收藏的生词需要重新逐条录入</td>
+<td>新增欧路生词本导入扩展，授权后可选择生词本、预览词条并批量导入，重复词可跳过或补充；启用前需完成服务部署</td>
+</tr>
+<tr>
+<td>收藏的表达与口译音频、练习记录彼此分离，原有练习材料无自动分割点，不方便练习</td>
+<td>在“资料库”管理文本与音频，分段听译，保存原文、参考译文和复盘记录，并关联语料</td>
+</tr>
+</tbody>
+</table><h3 id="3.-使用方法"><span class="prefix"></span><span class="content">3. 使用方法</span><span class="suffix"></span></h3>
+<h4 id="登录与跨设备使用"><span class="prefix"></span><span class="content">登录与跨设备使用</span><span class="suffix"></span></h4>
+<ol>
+<li>打开<a href="https://mira-xin.github.io/inklex-contest/">译笺网站</a>，使用已有的邮箱、密码账号登录（可使用演示测试账密，账号：test@example.com，密码：2026vibecoding ）。</li>
+<li>在电脑或手机上使用同一账号，访问该账号保存的语料与资料。</li>
+<li>网站需要登录才能使用，需要联网。不同账号分别保存各自的数据；使用另一个账号不会自动获得原账号的语料。单个附件上限为 50 MB。</li>
+</ol>
+<blockquote>
+<p>迁移至另一个 Supabase 项目时，JSON 中的旧附件引用不会自动复制音频文件，需要另行迁移或重新上传。</p>
+</blockquote>
+<h4 id="积累与整理语料"><span class="prefix"></span><span class="content">积累与整理语料</span><span class="suffix"></span></h4>
+<ol>
+<li>根据内容选择“单词”“词组”“句子”或“汉语表达”。</li>
+<li>输入表达及译法，按需补充例句、简析或对应英文表达。录入单词时，可选择词典候选词条辅助填写，或者按需自行记录添加。</li>
+<li>添加主题与类别，逐步整理自己的表达库。</li>
+<li>使用统一搜索框查找内容，结合主题、类别和熟悉度按钮缩小范围；已有词表可通过 Excel 批量导入。</li>
+</ol>
+<h4 id="从欧路词典导入已有生词"><span class="prefix"></span><span class="content">从欧路词典导入已有生词</span><span class="suffix"></span></h4>
+<p>把已有的英语生词收藏整理到译笺中。<strong>可按以下步骤使用。</strong></p>
+<ol>
+<li>打开“导入 / 导出”，选择“从欧路词典导入”。</li>
+<li>点击“前往欧路获取授权码”，在欧路官方页面登录自己的欧路账号，获取 OpenAPI 授权码，返回译笺粘贴并连接。</li>
+<li>选择一个英语生词本，点击“读取生词本并预览”。程序逐页读取词条，展示接口返回的单词、音标、释义和语境；未提供释义的词会提示，可稍后手动补充。</li>
+<li>勾选需要导入的词。重复词默认跳过，也可选择“补充已有条目”，追加不同释义、填补缺失信息，同时保留原有笔记、熟悉度及材料关联。可选将生词本名称添加为主题。</li>
+<li>确认导入后，所选词条保存到当前译笺账号，可在其他设备登录同一账号继续使用。读取未完成或失败时不会保存部分结果。</li>
+</ol>
+<p>此功能只读取欧路生词本，每次由用户手动发起，不会修改欧路收藏，也不是后台持续同步。授权码默认只在当前导入窗口使用；仅在勾选“在当前浏览器记住授权码”后保存在本机，并按译笺账号和项目分开保存，不写入语料或云端备份。该设置不跨设备同步，共享设备不建议勾选。导入范围以欧路官方接口实际返回的数据和限制为准。</p>
+<h4 id="回忆复习"><span class="prefix"></span><span class="content">回忆复习</span><span class="suffix"></span></h4>
+<p>选择需要复习的语料范围，遮挡中文/英文进行回忆，按顺序或随机查看，并根据掌握情况标记熟悉度。</p>
+<h4 id="使用“资料库”进行口译练习"><span class="prefix"></span><span class="content">使用“资料库”进行口译练习</span><span class="suffix"></span></h4>
+<ol>
+<li>添加练习材料，上传音频；单个附件大小上限为 <strong>50 MB</strong>，音频可保存至云端。</li>
+<li>按固定时长自动切分音频，或手动设置、调整切割点。</li>
+<li>逐段播放并进行听译，添加原文与参考译文，便于练后对照。</li>
+<li>保存练习耗时、复盘记录，并将材料与相关语料关联，继续积累需要掌握的表达。</li>
+</ol>
+<h4 id="查看记录与备份"><span class="prefix"></span><span class="content">查看记录与备份</span><span class="suffix"></span></h4>
+<p>通过周、月、年活动热力图查看积累与练习情况；使用 Excel 导入导出语料，或导出 JSON 完整备份。JSON 保存文字、记录和云端附件引用，<strong>不包含音频文件本体</strong>。</p>
+<h3 id="4.-ai-工具与开发方式"><span class="prefix"></span><span class="content">4. AI 工具与开发方式</span><span class="suffix"></span></h3>
+<p>本项目通过“提出需求—生成实现—实际试用—反馈修改”的方式迭代。开发者负责确定目标用户、学习场景、内容结构及交互取舍，并根据真实用户意见调整功能；AI 协助将需求转化为代码、排查问题和整理文档。</p>
+
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>在项目中的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ChatGPT</strong></td>
+<td>辅助梳理需求与交互方案、生成和修改页面代码、排查问题、整理部署说明与项目文档</td>
+</tr>
+<tr>
+<td><strong>Supabase</strong></td>
+<td>提供邮箱密码登录、云端数据库与附件存储，支持按账号保存数据和跨设备访问</td>
+</tr>
+<tr>
+<td><strong>GitHub Desktop 与 GitHub 网页版</strong></td>
+<td>管理代码版本、提交修改及维护仓库，配合 GitHub Pages 发布网站</td>
+</tr>
+</tbody>
+</table><p>当前版本不在运行时调用生成式 AI API。词典候选、音标和释义来自<a href="https://github.com/skywind3000/ECDICT">GitHub开源静态词典资料</a>；新增欧路导入扩展使用用户授权的欧路 OpenAPI，导入内容以接口返回的个人生词本数据为准。音频练习使用用户上传的材料，原文与参考译文由用户添加。</p>
+<h3 id="5.-真实用户反馈与对应改进"><span class="prefix"></span><span class="content">5. 真实用户反馈与对应改进</span><span class="suffix"></span></h3>
+<p>以下内容根据项目开发者提供的三位真实试用者反馈整理，均以匿名方式呈现。反馈为内容概述，不是逐字引语。</p>
+
+<table>
+<thead>
+<tr>
+<th>真实用户</th>
+<th>试用范围</th>
+<th>用户反馈</th>
+<th>对应改进与当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>匿名用户 1：法学专业学生，有英语学习需求</strong></td>
+<td>试用了初期语料积累功能。</td>
+<td>无法随身携带电脑，希望换设备后仍能访问、继续积累自己的语料。</td>
+<td>增加 Supabase 云端数据库及账号数据保存，支持跨设备同步与访问。<strong>已上线。</strong></td>
+</tr>
+<tr>
+<td><strong>匿名用户 2：国际法专业学生</strong></td>
+<td>试用了语料积累、整理及云端同步功能。</td>
+<td>希望录入时自动列出可以直接选择的词条，减少手动查询和填写。</td>
+<td>接入 GitHub 上的 ECDICT 开源词典，增加候选词条选择与词典信息辅助录入。<strong>已上线。</strong></td>
+</tr>
+<tr>
+<td><strong>匿名用户 3：翻译专业学生</strong></td>
+<td>试用了各类语料积累功能。</td>
+<td>希望补充口译练习和记录功能，将表达积累与练习过程联系起来。</td>
+<td>增加“资料库”板块，支持上传并在云端保存不超过 50 MB 的音频、按时长自动或手动分段听译、添加原文与参考译文，以及保存练习记录。<strong>已添加。</strong></td>
+</tr>
+<tr>
+<td><strong>匿名用户4：翻译专业学生</strong></td>
+<td>试用了全部功能</td>
+<td>希望直接链接到几个大家常用的查词软件或者英语学习软件，然后一键导入过去收藏的单词</td>
+<td>调查并尝试接入市面其他软件的单词本，发现目前只有欧路词典支持一键导入，其他的软件不提供相关接口，增加“从欧路词典导入”功能，接入用户欧路词典的开放API即可导入。<strong>已上线。</strong></td>
+</tr>
+</tbody>
+</table><p>这三轮反馈推动产品从个人语料积累，逐步扩展到跨设备使用、词典辅助录入，导入其他单词软件中已收藏的内容，以及结合材料的口译练习。</p>
+<blockquote>
+<h3 id="资料来源与致谢"><span class="prefix"></span><span class="content">资料来源与致谢</span><span class="suffix"></span></h3>
+<p>词典数据来自 <a href="https://github.com/skywind3000/ECDICT">skywind3000 / ECDICT</a>，采用 MIT License。项目保留词典版本信息与许可证，路径为 <code>public/ecdict/ab22ad36302c/metadata.json</code> 和同目录下的 <code>LICENSE.txt</code>。词典许可适用于对应词典资料。<br>
+感谢匿名试用者提供具体的学习场景和改进建议。</p>
+</blockquote>
+<hr>
+<h2 id="english"><span class="prefix"></span><span class="content">English</span><span class="suffix"></span></h2>
+<h3 id="1.-overview-and-target-users"><span class="prefix"></span><span class="content">1. Overview and target users</span><span class="suffix"></span></h3>
+<p>This is a personal English/Chinese language notebook for language learning, translation and interpreting practice. It brings expression collection, organization, search, recall practice and interpreting materials into one workspace. Users can save words, phrases, sentences and Chinese expressions, then continue working with their notebook across devices through the same account.</p>
+<p>It is designed for:</p>
+<ul>
+<li><strong>Translation and interpreting students</strong> collecting alternative translations, topic-specific expressions and examples, and practising with source texts, reference translations and audio.</li>
+<li><strong>Students with subject-specific English needs</strong> organizing vocabulary and expressions by topic.</li>
+<li><strong>Ongoing English learners</strong> who want a personal expression bank with less scattered information and repetitive organization.</li>
+</ul>
+<h3 id="2.-the-practical-problems-it-addresses"><span class="prefix"></span><span class="content">2. The practical problems it addresses</span><span class="suffix"></span></h3>
+
+<table>
+<thead>
+<tr>
+<th>Learning problem</th>
+<th>How Inklex helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vocabulary, translations and examples are scattered across documents, spreadsheets and notes</td>
+<td>Four entry types in one notebook, with search and topic, category and familiarity filters</td>
+</tr>
+<tr>
+<td>A single translation pair cannot capture alternative wording and context</td>
+<td>Multiple translations, examples and notes, including English equivalents for Chinese expressions</td>
+</tr>
+<tr>
+<td>A laptop is not always available when users want to study or save an expression</td>
+<td>Account-based cloud persistence through Supabase, with access across devices</td>
+</tr>
+<tr>
+<td>Looking up words and copying information makes entry creation repetitive</td>
+<td>Selectable dictionary candidates and supporting information from ECDICT</td>
+</tr>
+<tr>
+<td>Words already saved in Eudic have to be entered again manually</td>
+<td>A new Eudic import extension supports authorized wordbook selection, preview and batch import, with options to skip or supplement existing entries; service deployment is required before use</td>
+</tr>
+<tr>
+<td>Saved expressions are disconnected from interpreting audio and practice notes</td>
+<td>A materials library for text, audio, segmented practice, source texts, reference translations and reflections, with links to notebook entries</td>
+</tr>
+</tbody>
+</table><h3 id="3.-how-to-use"><span class="prefix"></span><span class="content">3. How to use</span><span class="suffix"></span></h3>
+<h4 id="sign-in-and-use-your-notebook-across-devices"><span class="prefix"></span><span class="content">Sign in and use your notebook across devices</span><span class="suffix"></span></h4>
+<ol>
+<li>Open the <a href="https://mira-xin.github.io/inklex-contest/">website</a> and sign in with an existing email/password account (You may use the demo account for testing—Username: <a href="mailto:test@example.com">test@example.com</a>, Password: 2026vibecoding).</li>
+<li>Use the same account on a computer or phone to access its saved entries and materials.</li>
+<li>The website requires an internet connection and user login. Data is stored separately for each account; switching to a different account will not automatically grant access to the corpus data from the previous one. The maximum file size for an individual attachment is 50 MB.</li>
+</ol>
+<blockquote>
+<p>When migrating to a different Supabase project, existing attachment references within the JSON data will not automatically include the associated audio files; these must be migrated separately or re-uploaded.</p>
+</blockquote>
+<h4 id="collect-and-organize-expressions"><span class="prefix"></span><span class="content">Collect and organize expressions</span><span class="suffix"></span></h4>
+<ol>
+<li>Choose an entry type: word, phrase, sentence or Chinese expression.</li>
+<li>Add the expression and its translations. Include examples, notes or English equivalents as needed. For word entries, select a dictionary candidate to help fill in information.</li>
+<li>Assign topics and categories to organize your notebook.</li>
+<li>Use the search box and topic, category and familiarity buttons to find entries. Existing vocabulary lists can also be imported from Excel.</li>
+</ol>
+<h4 id="import-saved-vocabulary-from-eudic"><span class="prefix"></span><span class="content">Import saved vocabulary from Eudic</span><span class="suffix"></span></h4>
+<p>The new Eudic extension brings existing English vocabulary collections into Inklex.</p>
+<ol>
+<li>Open “Import / Export” (导入 / 导出) and choose “Import from Eudic” (从欧路词典导入).</li>
+<li>Follow the link to Eudic’s official authorization page, sign in to your Eudic account and obtain an OpenAPI token. Return to Inklex, paste the token and connect.</li>
+<li>Select an English wordbook and read it for preview. The extension reads successive pages and displays the words, phonetic transcriptions, definitions and context returned by the API. Entries without definitions are flagged and can be completed manually later.</li>
+<li>Select the entries to import. Existing words are skipped by default. Alternatively, supplement existing entries by appending different definitions and filling missing information while retaining personal notes, familiarity marks and material links. You can also add the wordbook name as a topic.</li>
+<li>Confirm the import to save the selected entries to your current Inklex account, accessible on other devices with the same login. An incomplete or failed read does not save partial results.</li>
+</ol>
+<p>This feature only reads Eudic wordbooks and runs when the user initiates an import. It does not modify Eudic collections or continuously synchronize them in the background. By default, the token is used only in the current import window. It is stored locally only if the user opts to remember it in the current browser, separately for each Inklex account and project; it is not included in notebook data or cloud backups. This preference does not synchronize across devices and is not recommended on shared devices. Available content and import limits depend on Eudic’s official API.</p>
+<h4 id="practise-recall"><span class="prefix"></span><span class="content">Practise recall</span><span class="suffix"></span></h4>
+<p>Choose the entries you want to review, hide one language and try to recall it. Work through entries sequentially or randomly, and update their familiarity marks as you go.</p>
+<h4 id="practise-interpreting-in-the-materials-library"><span class="prefix"></span><span class="content">Practise interpreting in the materials library</span><span class="suffix"></span></h4>
+<ol>
+<li>Add a practice material and upload audio. Each attachment can be up to <strong>50 MB</strong>, and audio can be saved to the cloud.</li>
+<li>Automatically split audio at fixed intervals, or set and adjust cut points manually.</li>
+<li>Play and interpret each segment. Add the source text and a reference translation for comparison afterwards.</li>
+<li>Save practice time and reflections, and link the material to relevant notebook entries for further expression collection.</li>
+</ol>
+<h4 id="track-activity-and-back-up-data"><span class="prefix"></span><span class="content">Track activity and back up data</span><span class="suffix"></span></h4>
+<p>View weekly, monthly or yearly activity heatmaps. Import and export entries with Excel, or export a full JSON backup. JSON backups contain text, records and cloud attachment references; <strong>they do not include the audio files themselves</strong>.</p>
+<h3 id="4.-ai-tools-and-development-process"><span class="prefix"></span><span class="content">4. AI tools and development process</span><span class="suffix"></span></h3>
+<p>Development followed a cycle of defining needs, generating an implementation, trying it and revising it. The developer determined the target users, learning scenarios, content structure and interaction choices, and used real-user feedback to guide changes. AI helped turn requirements into code, troubleshoot problems and prepare documentation.</p>
+
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Role in the project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ChatGPT</strong></td>
+<td>Helped develop requirements and interaction ideas, generate and revise interface code, troubleshoot issues, and prepare deployment instructions and project documentation</td>
+</tr>
+<tr>
+<td><strong>Supabase</strong></td>
+<td>Provides email/password authentication, a cloud database and attachment storage for account-based persistence and access across devices</td>
+</tr>
+<tr>
+<td><strong>GitHub Desktop and the GitHub web interface</strong></td>
+<td>Used for version control, commits and repository maintenance, with GitHub Pages hosting the website</td>
+</tr>
+</tbody>
+</table><p>The current version does not call generative AI APIs during runtime. Dictionary candidates, phonetic transcriptions, and definitions are sourced from an open-source static dictionary dataset on GitHub (<a href="https://github.com/skywind3000/ECDICT">ECDICT</a>). Audio-based exercises utilize materials uploaded by users, with the original text and reference translations also provided by users.</p>
+<h3 id="5.-real-user-feedback-and-resulting-improvements"><span class="prefix"></span><span class="content">5. Real-user feedback and resulting improvements</span><span class="suffix"></span></h3>
+<p>The following summaries are based on feedback from three real testers, as reported by the project developer. All testers are anonymized. These are paraphrases rather than verbatim quotations.</p>
+
+<table>
+<thead>
+<tr>
+<th>Tester</th>
+<th>Features tried</th>
+<th>Feedback</th>
+<th>Resulting improvement and status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anonymous user 1: a law student with English-learning needs</strong></td>
+<td>Tried the early expression-collection features.</td>
+<td>Could not always carry a laptop and wanted to access and continue building the notebook on other devices.</td>
+<td>Added a Supabase cloud database and account-based persistence to support synchronization and access across devices. <strong>Live.</strong></td>
+</tr>
+<tr>
+<td><strong>Anonymous user 2: an international law student</strong></td>
+<td>Tried expression collection, organization and cloud synchronization.</td>
+<td>Wanted word candidates to appear automatically for direct selection, reducing manual lookup and entry work.</td>
+<td>Integrated the ECDICT open-source dictionary hosted on GitHub, adding selectable candidates and dictionary-assisted entry creation. <strong>Live.</strong></td>
+</tr>
+<tr>
+<td><strong>Anonymous user 3: a translation student</strong></td>
+<td>Tried all expression-collection features.</td>
+<td>Wanted interpreting practice and practice records to connect expression collection with actual exercises.</td>
+<td>Added a materials library with cloud audio uploads of up to 50 MB per attachment, automatic fixed-duration or manual segmentation, source texts, reference translations and practice records. <strong>Implemented.</strong></td>
+</tr>
+<tr>
+<td><strong>Anonymous User 4: a translation student</strong></td>
+<td>Tested all features</td>
+<td>Requested direct integration with popular dictionary or English-learning apps, allowing for the one-click import of previously saved vocabulary.</td>
+<td>Investigated the feasibility of integrating with vocabulary lists from other third-party apps. Found that, currently, only Eudic supports one-click importing—other apps do not provide the necessary APIs. Implemented an “Import from Eudic” feature, which connects to the user’s Eudic account via an open API to facilitate the import. <strong>Now live.</strong></td>
+</tr>
+</tbody>
+</table><p>These three rounds of feedback guided the product’s evolution—expanding from a tool for personal corpus building to one that supports cross-device usage, dictionary-assisted entry, the import of saved vocabulary from other apps, and interpreting practice based on specific source materials.</p>
+<blockquote>
+<h3 id="sources-and-acknowledgments"><span class="prefix"></span><span class="content">Sources and Acknowledgments</span><span class="suffix"></span></h3>
+<p>The dictionary data is sourced from <a href="https://github.com/skywind3000/ECDICT">skywind3000 / ECDICT</a> and is licensed under the MIT License. The project includes the dictionary’s version information and license, which can be found at <code>public/ecdict/ab22ad36302c/metadata.json</code> and <code>LICENSE.txt</code> in the same directory. The dictionary’s license applies to the corresponding dictionary data.<br>
+Special thanks to three anonymous beta testers for providing specific learning scenarios and suggestions for improvement.</p>
+</blockquote>
+</div>
+</body>
+
+</html>
